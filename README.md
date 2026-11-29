@@ -1,26 +1,24 @@
 # NFR-MST
 
-**Reliability-Aware Fuzzy Learning for Coastal DEM Correction Using ICESat-2 ATL24 Bathymetry**
+*Reliability-Aware Fuzzy Learning for Coastal DEM Correction Using ICESat-2 ATL24 Bathymetry*
 
-## Overview
+## About NFR-MST
 
-NFR-MST corrects coastal GEBCO elevations using supervision derived from ICESat-2
-ATL24 bathymetric observations. The model learns contextual features from
-six-channel terrain patches and predicts the center-cell elevation residual.
-For a GEBCO elevation $z_{\mathrm{GEBCO}}$ and an ATL24 reference
-$z_{\mathrm{ATL24}}$, the residual convention is
-$r = z_{\mathrm{GEBCO}} - z_{\mathrm{ATL24}}$. The corrected elevation is
-$z_{\mathrm{corr}} = z_{\mathrm{GEBCO}} - \hat{r}$.
+NFR-MST uses ICESat-2 ATL24 bathymetric observations to train a model for
+correcting coastal GEBCO elevations. This repository contains the code for
+preparing training data, training and evaluating the model, and applying it to
+coastal rasters.
 
-## Highlights
+## How It Works
 
-- **Multi-cue supervision reliability.** The neuro-fuzzy module combines mean
-  observation confidence, observation count, and within-cell residual variability.
-- **Reliability-aware learning.** The full configuration uses a learned scalar to
-  weight each sample's residual loss and a learned feature gate to modulate the
-  representation before regression.
-- **Contextual feature learning.** Swin Transformer blocks encode spatial
-  neighborhoods, and Mamba blocks model relationships across the patch tokens.
+1. **Predict the residual.** Swin Transformer and Mamba blocks encode each
+   six-channel terrain patch to estimate the center-cell residual, defined as
+   GEBCO elevation minus the ATL24 reference elevation.
+2. **Account for observation reliability.** The neuro-fuzzy module uses mean
+   confidence, observation count, and within-cell residual variability to
+   modulate model features and weight each sample's training loss.
+3. **Apply the correction.** Subtract the predicted residual from the original
+   GEBCO elevation.
 
 ## Data Sources
 
