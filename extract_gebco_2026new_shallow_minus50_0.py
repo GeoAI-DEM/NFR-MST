@@ -11,8 +11,8 @@ except ImportError:  # pragma: no cover
     tqdm = None
 
 
-INPUT_TIF = Path(__file__).resolve().parent / "data/GEBCO_2026NEW.tif"
-OUTPUT_TIF = Path(__file__).resolve().parent / "outputs/GEBCO_2026NEW_shallow_minus50_to_0m.tif"
+INPUT_TIF = Path(__file__).resolve().parent / "data/GEBCO_2026.tif"
+OUTPUT_TIF = Path(__file__).resolve().parent / "outputs/GEBCO_2026_shallow_minus50_to_0m.tif"
 
 SHALLOW_MIN = -50
 SHALLOW_MAX = 0

@@ -51,7 +51,7 @@ from tqdm import tqdm
 # =========================
 
 INPUT_H5 = Path(__file__).resolve().parents[1] / "ATL24_error_-20_20.h5"
-GEBCO_PATH = Path(__file__).resolve().parents[1] / "data/GEBCO_2025.tif"
+GEBCO_PATH = Path(__file__).resolve().parents[1] / "data/GEBCO_2026.tif"
 OUTPUT_H5 = Path(__file__).resolve().parents[1] / "Data/ATL24_cell_labels.h5"
 SQLITE_PATH = Path(__file__).resolve().parents[1] / "Data/ATL24_cell_labels.sqlite"
 

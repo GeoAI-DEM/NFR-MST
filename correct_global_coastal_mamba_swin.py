@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Correct the global shallow-water GEBCO 2026NEW raster with a trained
+Correct the global shallow-water GEBCO 2026 raster with a trained
 Mamba-Swin checkpoint.
 
 Outputs:
@@ -43,13 +43,13 @@ from models import MambaSwinRegressor, MambaSwinRegressorConfig
 # CONFIG
 # =========================
 
-RAW_GEBCO_TIF = Path(__file__).resolve().parent / "data/GEBCO_2026NEW.tif"
-SHALLOW_MASK_TIF = Path(__file__).resolve().parent / "outputs/GEBCO_2026NEW_shallow_minus50_to_0m.tif"
+RAW_GEBCO_TIF = PROJECT_ROOT / "data/GEBCO_2026.tif"
+SHALLOW_MASK_TIF = PROJECT_ROOT / "outputs/GEBCO_2026_shallow_minus50_to_0m.tif"
 CHECKPOINT_PATH = Path(__file__).resolve().parent / "outputs/run_full_fuzzy/best/best.pt"
 
 OUTPUT_DIR = Path(__file__).resolve().parent / "outputs/global_coastal_correction"
-PRED_RESIDUAL_TIF = OUTPUT_DIR / "GEBCO_2026NEW_shallow_minus50_to_0m_predicted_residual.tif"
-CORRECTED_TIF = OUTPUT_DIR / "GEBCO_2026NEW_shallow_minus50_to_0m_corrected.tif"
+PRED_RESIDUAL_TIF = OUTPUT_DIR / "GEBCO_2026_shallow_minus50_to_0m_predicted_residual.tif"
+CORRECTED_TIF = OUTPUT_DIR / "GEBCO_2026_shallow_minus50_to_0m_corrected.tif"
 SUMMARY_JSON = OUTPUT_DIR / "correction_summary.json"
 
 PATCH_SIZE = 33

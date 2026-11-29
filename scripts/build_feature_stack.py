@@ -36,7 +36,7 @@ from tqdm import tqdm
 # CONFIG
 # =========================
 
-GEBCO_PATH = Path(__file__).resolve().parents[1] / "data/GEBCO_2025.tif"
+GEBCO_PATH = Path(__file__).resolve().parents[1] / "data/GEBCO_2026.tif"
 OUTPUT_H5 = Path(__file__).resolve().parents[1] / "Data/GEBCO_feature_stack.h5"
 
 TILE_SIZE = 1024
