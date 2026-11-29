@@ -223,15 +223,6 @@ fuzzy inputs of 0.90 for confidence, 100 observations, and 0.20 m residual
 standard deviation by default. These values can be set through
 `DEFAULT_CONFIDENCE`, `DEFAULT_N_POINTS`, and `DEFAULT_RESIDUAL_STD`.
 
-## Acknowledgements
-
-This implementation uses source code from
-[Mamba](https://github.com/state-spaces/mamba) and
-[Swin Transformer](https://github.com/microsoft/Swin-Transformer). The upstream
-copyright notices and licenses are retained in
-[`mamba-main/LICENSE`](mamba-main/LICENSE) and
-[`Swin-Transformer-main/LICENSE`](Swin-Transformer-main/LICENSE).
-
 ## Contact
 
 Corresponding author: Bo Zhang ([zhangbo2022@nwpu.edu.cn](mailto:zhangbo2022@nwpu.edu.cn)).
