@@ -18,6 +18,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import os
 from pathlib import Path
 
 import h5py
@@ -34,7 +35,8 @@ from models import MambaSwinRegressor, MambaSwinRegressorConfig
 # =========================
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-CHECKPOINT_PATH = PROJECT_ROOT / "outputs" / "run_fuzzy_gate_only" / "best" / "best.pt"
+RUN_NAME = "run_full_fuzzy" if os.environ.get("NFR_MST_FULL_FUZZY") == "1" else "run_fuzzy_gate_only"
+CHECKPOINT_PATH = PROJECT_ROOT / "outputs" / RUN_NAME / "best" / "best.pt"
 TEST_PATCH_H5 = PROJECT_ROOT / "test_patches.h5"
 OUTPUT_DIR = PROJECT_ROOT / "outputs" / "test_eval"
 

@@ -17,6 +17,13 @@ dist/
 *.pth
 *.pt
 *.ckpt
+*.sqlite
+*.joblib
+*.shp
+*.shx
+*.dbf
+*.gpkg
+*.csv
 *.png
 *.jpg
 *.pdf

@@ -56,7 +56,9 @@ from models import MambaSwinRegressor, MambaSwinRegressorConfig
 
 TRAIN_PATCH_H5 = PROJECT_ROOT / "train_patches.h5"
 VAL_PATCH_H5 = PROJECT_ROOT / "val_patches.h5"
-OUTPUT_DIR = PROJECT_ROOT / "outputs" / "run_fuzzy_gate_only"
+FULL_FUZZY = os.environ.get("NFR_MST_FULL_FUZZY") == "1"
+RUN_NAME = "run_full_fuzzy" if FULL_FUZZY else "run_fuzzy_gate_only"
+OUTPUT_DIR = PROJECT_ROOT / "outputs" / RUN_NAME
 CHECKPOINT_DIRNAME = "checkpoints"
 BEST_DIRNAME = "best"
 BEST_FILENAME = "best.pt"
@@ -66,7 +68,7 @@ GPU_IDS = [0, 1]
 PRELOAD_PATCHES_TO_MEMORY = True
 
 SEED = 20260401
-EPOCHS = 100
+EPOCHS = 150 if FULL_FUZZY else 100
 BATCH_SIZE_PER_GPU = 256
 NUM_WORKERS = 2
 PIN_MEMORY = True
@@ -89,7 +91,7 @@ LOSS_NAME = "mse"  # "huber", "mse", "l1"
 HUBER_DELTA = 1.0
 
 USE_FUZZY_LOGIC = True
-FUZZY_USE_LOSS_WEIGHT = False
+FUZZY_USE_LOSS_WEIGHT = FULL_FUZZY
 FUZZY_USE_FEATURE_GATE = True
 FUZZY_USE_N_POINTS = True
 FUZZY_USE_RESIDUAL_STD = True
