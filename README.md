@@ -226,3 +226,13 @@ standard deviation by default. These values can be set through
 ## Contact
 
 Corresponding author: Bo Zhang ([zhangbo2022@nwpu.edu.cn](mailto:zhangbo2022@nwpu.edu.cn)).
+
+## License
+
+Original NFR-MST content in this repository is licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+See [LICENSE](LICENSE) for the full text.
+
+Third-party Mamba and Swin Transformer code remains subject to its original
+copyright notices and licenses. See [the Mamba license](mamba-main/LICENSE) and
+[the Swin Transformer license](Swin-Transformer-main/LICENSE).
